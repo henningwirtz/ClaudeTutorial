@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code Anleitung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop"></div>
+
+  <!-- ===== Sidebar ===== -->
+  <aside id="sidebar" role="navigation" aria-label="Hauptnavigation">
+    <div class="sidebar-logo">
+      <h1 class="sidebar-logo-title">
+        <span class="sidebar-logo-icon">✦</span>
+        Claude Code
+      </h1>
+      <p class="sidebar-logo-sub">Anleitung für VS Code</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Mein Bereich</div>
+
+      <a href="#favorites" class="nav-link" data-section="favorites">
+        <span class="nav-link-icon">★</span>
+        Favoriten
+      </a>
+      <a href="#recents" class="nav-link" data-section="recents">
+        <span class="nav-link-icon">🕘</span>
+        Zuletzt benutzt
+      </a>
+      <a href="#snippets" class="nav-link" data-section="snippets">
+        <span class="nav-link-icon">✏️</span>
+        Meine Snippets
+      </a>
+
+      <div class="sidebar-section-label">Inhalt</div>
+
+      <a href="#commands" class="nav-link active" data-section="commands">
+        <span class="nav-link-icon">⌘</span>
+        Slash Commands
+      </a>
+      <a href="#templates" class="nav-link" data-section="templates">
+        <span class="nav-link-icon">📋</span>
+        Prompt-Vorlagen
+      </a>
+      <a href="#workflows" class="nav-link" data-section="workflows">
+        <span class="nav-link-icon">⚡</span>
+        Workflows
+      </a>
+      <a href="#github" class="nav-link" data-section="github">
+        <span class="nav-link-icon">🐙</span>
+        GitHub-Integration
+      </a>
+      <a href="#tokens" class="nav-link" data-section="tokens">
+        <span class="nav-link-icon">🧠</span>
+        Token-Management
+      </a>
+      <a href="#vscode" class="nav-link" data-section="vscode">
+        <span class="nav-link-icon">💻</span>
+        VSCode-Integration
+      </a>
+      <a href="#skills" class="nav-link" data-section="skills">
+        <span class="nav-link-icon">🛠️</span>
+        Skills
+      </a>
+      <a href="#hooks" class="nav-link" data-section="hooks">
+        <span class="nav-link-icon">🪝</span>
+        Hooks &amp; Automation
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Claude Code · VS Code Extension<br>
+      claude.ai/code · Anthropic
+    </div>
+  </aside>
+
+  <!-- ===== Main Wrapper ===== -->
+  <div id="main-wrapper">
+
+    <!-- Header -->
+    <header id="main-header" role="banner">
+      <button id="hamburger" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+
+      <div id="search-wrapper" role="search">
+        <span id="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="search"
+          placeholder="Suchen in Commands, Vorlagen, Workflows …"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Inhalte durchsuchen"
+        >
+      </div>
+
+      <button id="theme-toggle" aria-label="Theme wechseln">🌙</button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+      <!-- ===== Section: Favoriten ===== -->
+      <section id="favorites" class="content-section" aria-labelledby="favorites-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">★</div>
+          <h2 id="favorites-heading">Favoriten</h2>
+          <p>Deine gespeicherten Befehle, Vorlagen und Workflows – jederzeit schnell abrufbar.</p>
+        </div>
+        <div id="favorites-list"></div>
+        <div class="favorites-empty" id="favorites-empty">
+          <div class="favorites-empty-icon">★</div>
+          <p>Noch keine Favoriten gespeichert.</p>
+          <p class="favorites-empty-hint">Klicke auf das ★ Symbol bei einem Befehl, einer Vorlage oder einem Workflow.</p>
+        </div>
+      </section>
+
+      <!-- ===== Section: Zuletzt benutzt ===== -->
+      <section id="recents" class="content-section" aria-labelledby="recents-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">🕘</div>
+          <h2 id="recents-heading">Zuletzt benutzt</h2>
+          <p>Die zuletzt kopierten und geöffneten Einträge – für den schnellen Wiederzugriff im Alltag.</p>
+        </div>
+        <div id="recents-list"></div>
+        <div class="favorites-empty" id="recents-empty">
+          <div class="favorites-empty-icon">🕘</div>
+          <p>Noch nichts benutzt.</p>
+          <p class="favorites-empty-hint">Kopiere oder öffne einen Eintrag – er erscheint dann hier.</p>
+        </div>
+      </section>
+
+      <!-- ===== Section: Meine Snippets ===== -->
+      <section id="snippets" class="content-section" aria-labelledby="snippets-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">✏️</div>
+          <h2 id="snippets-heading">Meine Snippets</h2>
+          <p>Deine eigenen Prompts und Befehle – anlegen, bearbeiten und mit einem Klick kopieren. Alles wird lokal im Browser gespeichert.</p>
+        </div>
+        <div class="section-actions">
+          <button id="snippet-new-btn" class="btn btn-primary">+ Neues Snippet</button>
+          <button id="snippet-export-btn" class="btn">⬇ Export</button>
+          <button id="snippet-import-btn" class="btn">⬆ Import</button>
+          <input type="file" id="snippet-import-input" accept="application/json,.json" hidden>
+        </div>
+        <div id="snippets-list"></div>
+        <div class="favorites-empty" id="snippets-empty">
+          <div class="favorites-empty-icon">✏️</div>
+          <p>Noch keine eigenen Snippets.</p>
+          <p class="favorites-empty-hint">Klicke auf „+ Neues Snippet“, um deinen ersten eigenen Prompt zu speichern.</p>
+        </div>
+        <div class="search-empty" id="snippets-search-empty" role="status">
+          Keine Snippets für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: Slash Commands ===== -->
+      <section id="commands" class="content-section" aria-labelledby="commands-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">⌘</div>
+          <h2 id="commands-heading">Slash Commands</h2>
+          <p>Alle verfügbaren Befehle für Claude Code in VS Code – mit Syntax, Beispielen und Tipps.</p>
+        </div>
+        <div id="command-tags" class="category-tabs" role="tablist" aria-label="Commands nach Kategorie filtern"></div>
+        <div id="commands-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="commands-empty" role="status">
+          Keine Commands für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: Prompt-Vorlagen ===== -->
+      <section id="templates" class="content-section" aria-labelledby="templates-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">📋</div>
+          <h2 id="templates-heading">Prompt-Vorlagen</h2>
+          <p>Copy-paste-fähige Vorlagen für typische Aufgaben – einfach anpassen und direkt in Claude Code einsetzen.</p>
+        </div>
+        <div id="template-tabs" class="category-tabs" role="tablist" aria-label="Kategorien filtern"></div>
+        <div id="templates-list"></div>
+        <div class="search-empty" id="templates-empty" role="status">
+          Keine Vorlagen für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: Workflows ===== -->
+      <section id="workflows" class="content-section" aria-labelledby="workflows-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">⚡</div>
+          <h2 id="workflows-heading">Workflows &amp; Use Cases</h2>
+          <p>Schritt-für-Schritt-Anleitungen für typische Entwicklungsaufgaben mit Claude Code in VS Code.</p>
+        </div>
+        <div id="workflows-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="workflows-empty" role="status">
+          Keine Workflows für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: GitHub ===== -->
+      <section id="github" class="content-section" aria-labelledby="github-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">🐙</div>
+          <h2 id="github-heading">GitHub-Integration</h2>
+          <p>Wie man GitHub effektiv in den Claude Code Workflow einbindet – von Commits und PRs bis CI/CD-Debugging.</p>
+        </div>
+        <div id="github-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="github-empty" role="status">
+          Keine Einträge für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: Token-Management ===== -->
+      <section id="tokens" class="content-section" aria-labelledby="tokens-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">🧠</div>
+          <h2 id="tokens-heading">Token-Management</h2>
+          <p>Context-Window, Komprimierung und Prompt-Effizienz – so holst du das Maximum aus jeder Session.</p>
+        </div>
+        <div id="tokens-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="tokens-empty" role="status">
+          Keine Token-Einträge für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: VSCode-Integration ===== -->
+      <section id="vscode" class="content-section" aria-labelledby="vscode-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">💻</div>
+          <h2 id="vscode-heading">VSCode-Integration</h2>
+          <p>Warum die VS Code Extension besondere Vorteile bietet und wie du sie optimal für dein Coding nutzt.</p>
+        </div>
+        <div id="vscode-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="vscode-empty" role="status">
+          Keine VSCode-Einträge für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: Skills ===== -->
+      <section id="skills" class="content-section" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">🛠️</div>
+          <h2 id="skills-heading">Skills</h2>
+          <p>Erweiterte Slash-Befehle für komplexe Aufgaben – von automatischen Reviews bis zu geplanten Cloud-Agenten und API-Integration.</p>
+        </div>
+        <div id="skills-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="skills-empty" role="status">
+          Keine Skills für diese Suche gefunden.
+        </div>
+      </section>
+
+      <!-- ===== Section: Hooks & Automation ===== -->
+      <section id="hooks" class="content-section" aria-labelledby="hooks-heading">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">🪝</div>
+          <h2 id="hooks-heading">Hooks &amp; Automation</h2>
+          <p>Automatische Shell-Befehle die bei Claude Code Ereignissen ausgeführt werden – für Lint, Tests, Benachrichtigungen und mehr.</p>
+        </div>
+        <div id="hooks-list" class="accordion" role="list"></div>
+        <div class="search-empty" id="hooks-empty" role="status">
+          Keine Hook-Einträge für diese Suche gefunden.
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /#main-wrapper -->
+
+  <button id="scroll-top-btn" aria-label="Nach oben scrollen" title="Nach oben">↑</button>
+
+  <!-- Snippet-Editor Modal (von main.js befüllt) -->
+  <div id="snippet-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="snippet-modal-title"></div>
+
+  <!-- Command-Palette (von main.js befüllt) -->
+  <div id="palette-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command-Palette"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
